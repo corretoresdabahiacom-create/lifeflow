@@ -26,6 +26,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      # Dependências de PRODUÇÃO com vulnerabilidade conhecida alta/crítica quebram a CI.
+      - run: pnpm audit --prod --audit-level=high
 
   supabase-integration:
     name: Supabase real (GoTrue + PostgREST + RLS)

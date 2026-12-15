@@ -14,3 +14,10 @@ ALLOWED_ORIGIN = "http://localhost:5173"
 #   SUPABASE_URL=http://127.0.0.1:54321
 #   SUPABASE_PUBLISHABLE_KEY=<chave de `supabase status`>
 #   SUPABASE_SECRET_KEY=<chave de `supabase status`>
+
+# Limite por usuário (opcional; confira os limites/custos do seu plano da Cloudflare antes de ativar).
+# Descomente e ajuste; o código usa `env.RATE_LIMITER.limit({ key })` e ignora o binding se ele não existir.
+# [[ratelimits]]
+# name = "RATE_LIMITER"
+# namespace_id = "1001"
+# simple = { limit = 120, period = 60 }

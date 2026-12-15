@@ -2,8 +2,9 @@ const MESSAGES: Record<string, string> = {
   validation_failed: "E-mail ou senha inválidos.",
   email_address_invalid: "E-mail inválido.",
   weak_password: "Senha fraca: use pelo menos 8 caracteres.",
-  user_already_exists: "Este e-mail já está cadastrado.",
-  email_exists: "Este e-mail já está cadastrado.",
+  // Mensagem única para "e-mail já existe": não revela quais e-mails têm conta (enumeração).
+  user_already_exists: "Não foi possível criar a conta com estes dados. Se você já tem conta, entre ou recupere a senha.",
+  email_exists: "Não foi possível criar a conta com estes dados. Se você já tem conta, entre ou recupere a senha.",
   // Não diferencia "usuário inexistente" de "senha errada" (não revela quais e-mails têm conta).
   invalid_credentials: "E-mail ou senha incorretos.",
   email_not_confirmed: "Confirme seu e-mail pelo link que enviamos antes de entrar.",

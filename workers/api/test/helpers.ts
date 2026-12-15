@@ -45,6 +45,8 @@ export interface TokenOptions {
   admin?: boolean;
   /** Momento do último login (epoch, s), gravado em `amr[].timestamp`. Padrão: agora - 10 s. */
   authTime?: number;
+  /** Nível de garantia (`aal2` = segundo fator). Padrão: aal2 para administradores, aal1 para os demais. */
+  aal?: "aal1" | "aal2";
 }
 
 export async function signToken(signer: Signer, options: TokenOptions = {}): Promise<string> {
@@ -52,6 +54,7 @@ export async function signToken(signer: Signer, options: TokenOptions = {}): Pro
   const jwt = new SignJWT({
     email: options.email ?? "user@example.com",
     role: "authenticated",
+    aal: options.aal ?? (options.admin ? "aal2" : "aal1"),
     amr: [{ method: "password", timestamp: options.authTime ?? nowSec - 10 }],
     app_metadata: { provider: "email", ...(options.admin ? { admin: true } : {}) },
   })

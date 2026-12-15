@@ -1,5 +1,7 @@
 # SECURITY
 
+> Auditoria de segurança/LGPD de 2026-12-15: ver [`AUDIT_SECURITY_LGPD.md`](AUDIT_SECURITY_LGPD.md) (achados, matriz de aceite e plano).
+
 ## Requisitos (MASTER_PROMPT Parte L)
 
 JWT validado no Worker, autorização por regras do banco, validação de entrada, rate limiting,

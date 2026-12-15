@@ -1,5 +1,7 @@
 # ENVIRONMENT
 
+> Opcionais do Worker (auditoria 2026-12-15): `ADMIN_REQUIRE_MFA` (padrão exigido; só `"false"` desliga, apenas para testes) e o binding `RATE_LIMITER` (Cloudflare Rate Limiting, por usuário; ausente = sem limite no Worker).
+
 Credenciais somente em secrets do ambiente. Nenhuma credencial real no Git.
 APIs pagas só com configuração explícita e autorização.
 

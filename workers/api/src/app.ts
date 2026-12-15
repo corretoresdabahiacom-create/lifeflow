@@ -68,6 +68,11 @@ export function createHandler(deps: AppDeps = {}) {
       headers.set("X-Request-Id", requestId);
       headers.set("X-Content-Type-Options", "nosniff");
       headers.set("Cache-Control", "private, no-store");
+      // API pura (JSON/CSV): nada aqui deve ser carregado como página, enquadrado ou lembrar a origem.
+      headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+      headers.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
+      headers.set("Referrer-Policy", "no-referrer");
+      headers.set("X-Frame-Options", "DENY");
       applyCors(headers, request, env);
       const final = new Response(response.body, { status: response.status, headers });
       log(final.status >= 500 ? "error" : "info", "request", {
@@ -105,6 +110,12 @@ export function createHandler(deps: AppDeps = {}) {
       const token = extractBearerToken(request);
       const user: AuthenticatedUser = await verifySupabaseToken(token, env, resolveKeys(env));
       uid = user.uid;
+
+      // Limite por usuário (se o binding existir). Falhar do lado do limitador NÃO derruba a API.
+      if (env.RATE_LIMITER) {
+        const verdict = await env.RATE_LIMITER.limit({ key: `u:${user.uid}` }).catch(() => ({ success: true }));
+        if (!verdict.success) throw new HttpError(429, "rate_limited", "Muitas requisições; tente novamente em instantes", { "Retry-After": "60" });
+      }
 
       const db = new DbClient(env, {
         accessToken: token,
@@ -150,6 +161,10 @@ async function route(
   if (url.pathname.startsWith("/v1/admin/")) {
     // Autorização no servidor: a claim vem do token já validado, nunca do cliente.
     if (!user.admin) throw new HttpError(403, "admin_required", "Acesso restrito a administradores");
+    // Conta privilegiada: segundo fator obrigatório (o JWT só traz `aal2` depois de verificar o fator).
+    if (env.ADMIN_REQUIRE_MFA !== "false" && user.aal !== "aal2") {
+      throw new HttpError(403, "mfa_required", "Administradores precisam entrar com verificação em duas etapas (MFA)");
+    }
     return handleAdmin({ request, url, uid: user.uid, ...(user.email ? { email: user.email } : {}), now, sys: await createSystemDb(env, deps.fetchImpl ?? fetch), env });
   }
   const account = await handleAccount(

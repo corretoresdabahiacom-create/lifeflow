@@ -2,6 +2,12 @@
 
 ## [Não lançado]
 
+### Auditoria de segurança/LGPD (2026-12-15)
+- Relatório `AUDIT_SECURITY_LGPD.md` (achados, matriz de aceite, plano). Nenhuma migração nem alteração de produção.
+- Worker: HSTS/CSP/Referrer-Policy/X-Frame-Options; administrador exige MFA (`aal2`, `ADMIN_REQUIRE_MFA`); gancho de rate limit por usuário (`RATE_LIMITER`, opcional).
+- Front: cabeçalhos extras no `_headers`; mensagem de cadastro anti-enumeração.
+- CI: `pnpm audit --prod`, CodeQL e Dependabot (primeira execução pendente).
+
 ### Migração para o Supabase — D-011 (2026-11-23)
 - Firestore → **Supabase Postgres** (26 tabelas, RLS, gatilhos, funções `lf_get/lf_commit/lf_query/lf_count/lf_erase_user`) e Firebase Auth → **Supabase Auth** (JWT ES256/RS256 via JWKS).
 - Worker: `firestore.ts` → `db.ts` (mesma interface de documentos, agora RPC com o JWT do usuário); `service_role` só para `SystemDb` e `lf_erase_user`. Front: `@supabase/supabase-js` só para login; `firebase` removido.

@@ -1,4 +1,13 @@
+/** Cloudflare Workers Rate Limiting binding (`[[ratelimits]]` no wrangler.toml). Opcional: sem ele, não há limite no Worker. */
+export interface RateLimiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
 export interface Env {
+  /** Limita requisições autenticadas por usuário (ver docs/SECURITY.md). Ausente = sem limite no Worker (use regra de borda). */
+  RATE_LIMITER?: RateLimiter;
+  /** Administradores precisam de MFA (`aal2`). Padrão: exigido. Só `"false"` desliga (ambientes de teste sem MFA). */
+  ADMIN_REQUIRE_MFA?: string;
   /** URL do projeto Supabase (pública), ex.: https://abcd.supabase.co. Origem de `iss`, do JWKS e do PostgREST. */
   SUPABASE_URL: string;
   /** Chave publicável (`sb_publishable_…`, pública): vai em `apikey` junto do JWT do usuário. */

@@ -7,7 +7,8 @@ describe("authErrorMessage", () => {
   });
 
   it("traduz códigos conhecidos e usa mensagem genérica para o resto", () => {
-    expect(authErrorMessage({ code: "user_already_exists" })).toContain("já está cadastrado");
+    expect(authErrorMessage({ code: "user_already_exists" })).not.toMatch(/já está cadastrado/);
+    expect(authErrorMessage({ code: "email_exists" })).toBe(authErrorMessage({ code: "user_already_exists" }));
     expect(authErrorMessage({ code: "email_confirmation_required" })).toContain("confirmação");
     expect(authErrorMessage({ code: "algo_novo" })).toContain("Não foi possível");
     expect(authErrorMessage(new Error("interno com segredo"))).not.toContain("segredo");

@@ -20,6 +20,8 @@ export interface AuthenticatedUser {
   authTime?: number;
   /** `app_metadata.admin === true` do JWT (gravado só por quem administra o projeto; o usuário não altera `app_metadata`). */
   admin?: boolean;
+  /** Nível de garantia da sessão (`aal2` = passou por segundo fator). */
+  aal?: "aal1" | "aal2";
 }
 
 export type KeyResolver = JWTVerifyGetKey;
@@ -81,10 +83,12 @@ export async function verifySupabaseToken(
     const email = typeof payload["email"] === "string" ? payload["email"] : undefined;
     const meta = payload["app_metadata"] as { admin?: unknown } | undefined;
     const admin = meta?.admin === true;
+    const aal = payload["aal"] === "aal2" ? "aal2" : "aal1";
     return {
       uid,
       ...(email ? { email } : {}),
       ...(admin ? { admin } : {}),
+      aal,
       ...(authTime !== undefined ? { authTime } : {}),
     };
   } catch (error) {

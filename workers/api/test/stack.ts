@@ -25,6 +25,8 @@ export const stackEnv: Partial<Env> = {
   SUPABASE_URL: url,
   SUPABASE_PUBLISHABLE_KEY: publishable,
   SUPABASE_SECRET_KEY: secret,
+  // O GoTrue local não tem fator MFA cadastrado para os administradores de teste; a regra aal2 é coberta em hardening.test.ts.
+  ADMIN_REQUIRE_MFA: "false",
 };
 
 export interface StackUser {
